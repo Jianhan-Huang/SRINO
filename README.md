@@ -15,25 +15,25 @@ pip install -r requirements.txt
 Train the spectral kernel estimator:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 python main.py --config configs/wv3.yaml --mode train --stage kenet
+python main.py --config configs/wv3.yaml --mode train --stage kenet
 ```
 
 Train the multispectral-to-PAN mapper:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 python main.py --config configs/wv3.yaml --mode train --stage m2p
+python main.py --config configs/wv3.yaml --mode train --stage m2p
 ```
 
 Train Stage I:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 python main.py --config configs/wv3.yaml --mode train --stage stage1
+python main.py --config configs/wv3.yaml --mode train --stage stage1
 ```
 
 Train Stage II:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 python main.py --config configs/wv3.yaml --mode train --stage stage2
+python main.py --config configs/wv3.yaml --mode train --stage stage2
 ```
 
 ## Testing
@@ -41,13 +41,13 @@ CUDA_VISIBLE_DEVICES=1 python main.py --config configs/wv3.yaml --mode train --s
 Reduced-resolution evaluation:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 python main.py --config configs/wv3.yaml --mode test --test-type reduce
+python main.py --config configs/wv3.yaml --mode test --test-type reduce
 ```
 
 Full-resolution inference:
 
 ```bash
-CUDA_VISIBLE_DEVICES=1 python main.py --config configs/wv3.yaml --mode test --test-type full
+python main.py --config configs/wv3.yaml --mode test --test-type full
 ```
 
 ## Citation
