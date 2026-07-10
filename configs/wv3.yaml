@@ -1,0 +1,103 @@
+project:
+  name: SRINO
+  output_root: runs
+
+data:
+  dataset_name: wv3
+  train_dataset_path: path/to/train_wv3.h5
+  valid_dataset_path: path/to/valid_wv3.h5
+  test_reduce_dataset_path: path/to/test_wv3_multiExm1.h5
+  test_full_dataset_path: path/to/test_wv3_OrigScale_multiExm1.h5
+  division: 2047.0
+  data_range: [-1.0, 1.0]
+  channels: 8
+  rgb_channels: [4, 2, 1]
+
+evaluation:
+  sensor: WV3
+  ratio: 4
+  block_size: 32
+  threshold_values: false
+  radiometric_resolution: 11
+  max_value: 2047.0
+  reduced:
+    crop_border: 30
+    metrics: [q2n, q_avg, sam, ergas, scc, psnr]
+  full:
+    crop_border: 21
+    metrics: [d_lambda, d_s, hqnr]
+
+training:
+  batch_size: 32
+  seed: 0
+  schedule_type: cosine
+  n_steps: 500
+  self_condition_prob: 0.5
+  weight_decay: 1.0e-4
+  ema_decay: 0.995
+  ema_start_iter: 20000
+  grad_clip_norm: 0.003
+  num_workers: 1
+  valid_batch_size: 20
+  log_interval: 50
+  pretrain_weight:
+  pretrain_iterations:
+  pretrain_epochs:
+  stages:
+    stage1:
+      max_iterations: 40000
+      lr_d: 1.0e-4
+      eval_interval: 2500
+      save_interval: 10000
+      visualization:
+        save_images: true
+        max_images: 4
+      scheduler_milestones: [10000, 20000, 30000]
+      scheduler_gamma: 0.5
+      loss_type: l1
+    stage2:
+      max_iterations: 40000
+      lr_d: 1.0e-3
+      eval_interval: 2500
+      save_interval: 10000
+      visualization:
+        save_images: true
+        max_images: 4
+      scheduler_milestones: [30000]
+      scheduler_gamma: 0.1
+      loss_type: l1
+      pretrained_stage1: auto
+      pretrained_kenet: auto
+      pretrained_m2p: auto
+      freeze_subnets: true
+    kenet:
+      max_iterations: 5000
+      lr_d: 1.0e-3
+      eval_interval: 500
+      save_interval: 1000
+      visualization:
+        save_images: true
+        max_images: 4
+      scheduler_milestones: [2000, 3000, 4000]
+      scheduler_gamma: 0.5
+      loss_type: l1
+    m2p:
+      max_iterations: 5000
+      lr_d: 1.0e-3
+      eval_interval: 500
+      save_interval: 1000
+      visualization:
+        save_images: true
+        max_images: 4
+      scheduler_milestones: [2000, 3000, 4000]
+      scheduler_gamma: 0.5
+      loss_type: l1
+
+test:
+  test_type: reduce
+  checkpoint_path: auto
+  sampling:
+    section_counts: ddim25
+  visualization:
+    save_images: true
+    max_images: 4

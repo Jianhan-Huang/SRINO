@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.7.1+cu118
+numpy==1.26.4
+h5py==3.14.0
+scipy==1.13.1
+scikit-image==0.24.0
+PyYAML==6.0.3
+Pillow==11.3.0
+tensorboard==2.20.0
+tqdm==4.67.1
